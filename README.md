@@ -10,7 +10,7 @@ Gambar di halaman ini memakai disk demo berisi data buatan.
 
 ## Build
 
-Butuh macOS, [Rust](https://rustup.rs) 1.88 ke atas, dan Xcode Command Line Tools
+Butuh macOS, [Rust](https://rustup.rs) 1.96 ke atas, dan Xcode Command Line Tools
 (`xcode-select --install`).
 
 ```bash
