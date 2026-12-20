@@ -1,0 +1,15 @@
+[package]
+name = "lapang"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+core-foundation-sys = "0.8"
+eframe = "0.38.1"
+libc = "0.2.192"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSURL", "NSString", "NSValue", "NSError", "NSDictionary"] }
+rayon = "1.12.0"
+trash = "5.4.2"
+
+[profile.release]
+lto = "thin"
