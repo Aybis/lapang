@@ -13,7 +13,8 @@ use std::path::{Path, PathBuf};
 const HELP: &str = "lapang [folder]            buka aplikasi
 lapang --report [folder]   cetak ringkasan di terminal (tidak menghapus apa pun)
 lapang --ssd               cetak kesehatan SSD
-lapang --access            cek izin Full Disk Access";
+lapang --access            cek izin Full Disk Access
+lapang --version           cetak versi";
 
 fn main() -> eframe::Result {
     let mut args: Vec<_> = std::env::args_os().skip(1).collect();
@@ -33,6 +34,10 @@ fn main() -> eframe::Result {
             println!("{}: {result}", path.display());
         }
         println!("full disk access: {}", access::has_full_disk_access());
+        return Ok(());
+    }
+    if args.first().is_some_and(|a| a == "--version" || a == "-V") {
+        println!("lapang {}", env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
     let report_mode = args.first().is_some_and(|a| a == "--report");

@@ -412,8 +412,9 @@ impl App {
             {
                 self.drives = Some(ssd::drives());
             }
-            if let Some(space) = self.space {
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.weak(concat!("v", env!("CARGO_PKG_VERSION")));
+                if let Some(space) = self.space {
                     ui.label(format!(
                         "Tersedia {} dari {}",
                         human(space.available),
@@ -422,8 +423,8 @@ impl App {
                     .on_hover_text(
                         "Sama dengan System Settings: termasuk ruang yang bisa dibersihkan macOS.",
                     );
-                });
-            }
+                }
+            });
         });
         if self.view != View::Disk {
             return;

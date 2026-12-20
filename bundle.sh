@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 # The encoded form splits on a unit separator, so folders with spaces survive.
 export CARGO_ENCODED_RUSTFLAGS="$(printf -- '--remap-path-prefix=%s=~\037--remap-path-prefix=%s=.' "$HOME" "$PWD")"
 cargo build --release
+version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 mkdir -p Lapang.app/Contents/MacOS
 cp target/release/lapang Lapang.app/Contents/MacOS/lapang
 cat > Lapang.app/Contents/Info.plist <<PLIST
@@ -16,7 +17,8 @@ cat > Lapang.app/Contents/Info.plist <<PLIST
 <key>CFBundleIdentifier</key><string>local.lapang</string>
 <key>CFBundleExecutable</key><string>lapang</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleShortVersionString</key><string>$version</string>
+<key>CFBundleVersion</key><string>$version</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSDesktopFolderUsageDescription</key><string>Lapang menghitung ukuran file di Desktop.</string>
 <key>NSDocumentsFolderUsageDescription</key><string>Lapang menghitung ukuran file di Documents.</string>
