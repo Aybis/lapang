@@ -57,20 +57,13 @@ AMAN pada worktree tidak berarti worktree itu sedang tidak dipakai.
 
 ### Kesehatan SSD
 
-<img src="docs/ssd.jpg" alt="Kesehatan SSD" width="342">
+Menampilkan persentase umur, suhu, total data ditulis dan dibaca, jam menyala, dan
+jumlah error.
 
 Data SMART NVMe dibaca langsung lewat IOKit, tanpa `smartctl`. SSD lewat casing USB
 biasanya tidak terbaca.
 
-### Pengukuran
-
-Di satu Mac Apple Silicon dengan sekitar 2,7 juta file:
-
-| | |
-|---|---|
-| Scan seluruh disk | sekitar 14 detik (lebih lama saat cache dingin atau ada dialog izin) |
-| Ditulis ke SSD saat scan | 0 MB |
-| Memori | sekitar 450 MB |
+### Aman untuk SSD
 
 Scan hanya membaca ukuran file. Lapang tidak membuat log, cache, atau database.
 
