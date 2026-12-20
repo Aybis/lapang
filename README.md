@@ -8,6 +8,11 @@ yang bisa dibersihkan, serta membaca kesehatan SSD.
 
 Gambar di halaman ini memakai disk demo berisi data buatan.
 
+## Unduh
+
+[Lapang untuk Apple Silicon (.dmg)](https://github.com/Aybis/lapang/releases/latest), lalu
+ikuti "Pasang dari DMG" di bawah. Untuk Mac Intel, build sendiri.
+
 ## Build
 
 Butuh macOS, [Rust](https://rustup.rs) 1.96 ke atas, dan Xcode Command Line Tools
