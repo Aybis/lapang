@@ -2,6 +2,9 @@
 # Build Lapang.app in this folder.
 set -e
 cd "$(dirname "$0")"
+# Keep the builder's folder names out of the binary.
+# The encoded form splits on a unit separator, so folders with spaces survive.
+export CARGO_ENCODED_RUSTFLAGS="$(printf -- '--remap-path-prefix=%s=~\037--remap-path-prefix=%s=.' "$HOME" "$PWD")"
 cargo build --release
 mkdir -p Lapang.app/Contents/MacOS
 cp target/release/lapang Lapang.app/Contents/MacOS/lapang

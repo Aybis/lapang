@@ -8,16 +8,34 @@ yang bisa dibersihkan, serta membaca kesehatan SSD.
 
 Gambar di halaman ini memakai disk demo berisi data buatan.
 
-## Pasang
+## Build
 
-Butuh macOS dan [Rust](https://rustup.rs).
+Butuh macOS, [Rust](https://rustup.rs) 1.88 ke atas, dan Xcode Command Line Tools
+(`xcode-select --install`).
 
 ```bash
 git clone https://github.com/Aybis/lapang.git
 cd lapang
-./bundle.sh
+./bundle.sh        # menghasilkan Lapang.app
 open Lapang.app
 ```
+
+Untuk file pemasang (`.dmg`):
+
+```bash
+./dmg.sh           # menghasilkan dist/Lapang-<versi>-<arsitektur>.dmg
+```
+
+Menjalankan tes: `cargo test`.
+
+Hasil build mengikuti arsitektur Mac yang membuatnya (`arm64` untuk Apple Silicon).
+
+## Pasang dari DMG
+
+1. Buka file `.dmg`, lalu seret **Lapang** ke **Applications**.
+2. Aplikasi ini tidak dinotarisasi Apple. Kalau DMG berasal dari unduhan, macOS menolak
+   membukanya pertama kali: buka System Settings > Privacy & Security, lalu klik
+   **Open Anyway**.
 
 ## Cara pakai
 
