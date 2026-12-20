@@ -1,6 +1,6 @@
 # Lapang
 
-Peta penggunaan disk untuk macOS (grafik lingkaran seperti DaisyDisk), plus daftar
+Peta penggunaan disk untuk macOS (peta kotak-kotak: makin besar kotaknya, makin besar isinya), plus daftar
 folder build/cache dan git worktree yang bisa dibersihkan.
 
 ```bash
@@ -18,7 +18,7 @@ cargo run --release -- --report ~
   hanya berpindah folder; pakai "Scan ulang" untuk membaca lagi.
 - Tab "Kesehatan SSD": data SMART NVMe (umur, suhu, total tulis/baca).
   `Lapang.app/Contents/MacOS/lapang --ssd` mencetaknya di terminal.
-- Klik irisan atau baris untuk masuk; klik lingkaran tengah atau Esc untuk naik.
+- Klik kotak atau baris untuk masuk; "⬆ Naik" atau Esc untuk naik.
 - Ikon 🗑 di kanan baris (atau klik kanan) memindahkan ke Trash; "⬅ Kembali" ke folder sebelumnya.
 - Aman untuk SSD: scan hanya membaca ukuran file. Terukur 0 MB ditulis untuk 2,7 juta file.
 - Tab "Kandidat bersih": folder minimal 50 MB dan semua worktree.

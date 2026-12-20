@@ -3,7 +3,7 @@ use crate::git;
 use crate::model::{self, Id, can_trash, human};
 use crate::scan::{self, Node, Progress, Tag};
 use crate::ssd;
-use crate::sunburst;
+use crate::treemap;
 use eframe::egui::{self, Color32, RichText};
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -837,7 +837,7 @@ impl eframe::App for App {
                     }
                 });
             } else if let Some(tree) = &self.tree {
-                let out = sunburst::show(ui, tree, &self.current, self.hovered.as_ref());
+                let out = treemap::show(ui, tree, &self.current, self.hovered.as_ref());
                 if out.up {
                     self.current.pop();
                 }

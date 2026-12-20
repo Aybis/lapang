@@ -4,7 +4,7 @@ mod git;
 mod model;
 mod scan;
 mod ssd;
-mod sunburst;
+mod treemap;
 
 use model::human;
 use scan::Tag;
